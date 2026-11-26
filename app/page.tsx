@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { HeroSection } from '@/components/homepage/HeroSection';
 import { AeoDirectAnswerSnippet } from '@/components/homepage/AeoDirectAnswerSnippet';
+import { homePageSchema } from '@/lib/schemas';
 
 const AboutSection = dynamic(() => import('@/components/homepage/AboutSection').then((mod) => mod.AboutSection));
 const ServiceSection = dynamic(() => import('@/components/homepage/ServiceSection').then((mod) => mod.ServiceSection));
@@ -58,6 +59,12 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#0b1120] relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homePageSchema).replace(/</g, '\\u003c'),
+        }}
+      />
       <HeroSection />
       <AeoDirectAnswerSnippet />
       <AboutSection />

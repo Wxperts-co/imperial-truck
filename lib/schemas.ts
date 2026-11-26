@@ -98,26 +98,185 @@ export const websiteSchema = {
 export const homePageSchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    websiteSchema,
     {
-      '@type': ['AutomotiveBusiness', 'AutoRepair'] as const,
-      ...BASE_BUSINESS_DETAILS,
+      '@type': 'WebSite',
+      '@id': `${BASE_URL}/#website`,
+      url: `${BASE_URL}/`,
+      name: 'Imperial Truck & Trailer Repair & Wash',
+      publisher: {
+        '@id': `${BASE_URL}/#localbusiness`,
+      },
+      creator: {
+        '@type': 'Organization',
+        name: 'Wxperts Inc.',
+        url: 'https://www.wxperts.co',
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${BASE_URL}/#webpage`,
+      url: `${BASE_URL}/`,
+      name: 'Imperial Truck & Trailer Repair & Wash | Manteca, CA',
       description:
-        'Imperial Truck & Trailer Repair and Wash in Manteca, California provides heavy-duty truck and trailer repair, diesel engine diagnostics, commercial fleet maintenance, commercial truck and RV washing, and 24/7 heavy-duty roadside assistance. Established in 2012, the facility offers a 10-bay repair capacity and commercial truck repair services.',
-      disambiguatingDescription:
-        'Heavy-duty truck and trailer repair, diesel diagnostics, commercial fleet maintenance, truck washing, and emergency roadside assistance in Manteca, California.',
+        'Expert heavy-duty truck & trailer repair, commercial truck wash, diagnostics, and 24/7 roadside assistance in Manteca, CA. Call +1 (209) 239-8111.',
+      isPartOf: {
+        '@id': `${BASE_URL}/#website`,
+      },
+      about: {
+        '@id': `${BASE_URL}/#localbusiness`,
+      },
+      mainEntity: {
+        '@id': `${BASE_URL}/#localbusiness`,
+      },
+      creator: {
+        '@type': 'Organization',
+        name: 'Wxperts Inc.',
+        url: 'https://www.wxperts.co',
+      },
+    },
+    {
+      '@type': 'AutoRepair',
+      '@id': `${BASE_URL}/#localbusiness`,
+      name: 'Imperial Truck & Trailer Repair & Wash',
+      description:
+        'Expert heavy-duty truck & trailer repair, master shop diesel diagnostics, commercial truck wash, parts inventory, and 24/7 roadside assistance in Manteca, CA.',
+      url: `${BASE_URL}/`,
+      telephone: '+1-209-239-8111',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '2142 W Yosemite Ave',
+        addressLocality: 'Manteca',
+        addressRegion: 'CA',
+        postalCode: '95337',
+        addressCountry: 'US',
+      },
+      knowsAbout: [
+        'Diesel Engine Repair',
+        'Diesel Engine Overhauls',
+        'Computer Diagnostics',
+        'ECM Scanning',
+        'Air Brakes',
+        'Pneumatic Air Systems',
+        'Commercial Tires',
+        'Wheel Mounting',
+        'Wheel Seals',
+        'Shocks',
+        'Hub Assemblies',
+        'Transmissions',
+        'Heavy-Duty Clutch',
+        'King Pins',
+        'Bushings',
+        'Steering Systems',
+        'Electrical Systems',
+        'Alternators',
+        'A/C & Cabin Climate Control',
+        'Eco-Friendly Truck & RV Wash',
+        'Heavy Duty Truck Parts Inventory',
+        '24/7 Roadside Assistance',
+      ],
+      areaServed: [
+        {
+          '@type': 'AdministrativeArea',
+          name: 'Manteca, CA',
+        },
+        {
+          '@type': 'AdministrativeArea',
+          name: 'San Joaquin County, CA',
+        },
+        {
+          '@type': 'AdministrativeArea',
+          name: 'Northern California',
+        },
+      ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Truck Repair, Roadside Assistance and Wash Services',
-        itemListElement: servicesData.services.map((service) => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: service.name,
-            description: service.description,
-            url: `${BASE_URL}/services/${service.id}`,
+        name: 'Truck & Trailer Repair, Parts and Wash Services',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Diesel Engine Repair & Overhauls',
+            },
           },
-        })),
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Computer Diagnostics & ECM Scanning',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Brakes & Pneumatic Air Systems',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Commercial Tires & Wheel Mounting',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Wheel Seals, Shocks & Hub Assemblies',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Transmissions & Heavy-Duty Clutch',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'King Pins, Bushings & Steering',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Electrical Systems & Alternators',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'A/C & Cabin Climate Control',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Eco-Friendly Truck & RV Wash',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Heavy Duty Truck Parts Inventory & Same-Day Pickup',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: '24/7 Roadside Emergency Rescue',
+            },
+          },
+        ],
       },
     },
   ],

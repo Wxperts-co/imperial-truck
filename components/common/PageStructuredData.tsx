@@ -10,6 +10,13 @@ import { getPageSchema } from '@/lib/schemas';
  */
 export function PageStructuredData() {
   const pathname = usePathname();
+
+  // The home page renders its schema directly in app/page.tsx so it is present
+  // in the server-rendered route and is not duplicated here.
+  if (!pathname || pathname === '/') {
+    return null;
+  }
+
   const schema = getPageSchema(pathname);
 
   if (!schema) {
